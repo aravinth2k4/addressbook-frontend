@@ -1,0 +1,17 @@
+<div style="text-align: center; margin-top: 40px;">
+  <h2>Login</h2>
+
+  <form (ngSubmit)="login()" style="display: inline-block; text-align: left; padding: 20px; border: 1px solid #ccc; border-radius: 10px;">
+    <label>Username:</label><br>
+    <input [(ngModel)]="loginData.userName" name="userName" placeholder="Username" required><br><br>
+
+    <label>Password:</label><br>
+    <input [(ngModel)]="loginData.passWord" name="passWord" placeholder="Password" type="password" required><br><br>
+
+    <div style="text-align: center;">
+      <button type="submit">Login</button><br><br>
+      <button type="button" (click)="goToRegister()">Register</button>
+    </div>
+  </form>
+</div>
+

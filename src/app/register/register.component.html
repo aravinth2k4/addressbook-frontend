@@ -1,0 +1,24 @@
+<div style="text-align: center;">
+  <h2>Register</h2>
+
+  <form (ngSubmit)="register()" style="display: inline-block; text-align: left; padding: 20px; border: 1px solid #ccc; border-radius: 10px;">
+    <label>Username:</label><br>
+    <input [(ngModel)]="user.userName" name="userName"><br><br>
+
+    <label>Password:</label><br>
+    <input [(ngModel)]="user.passWord" name="passWord" type="password"><br><br>
+
+    <label>Name:</label><br>
+    <input [(ngModel)]="user.name" name="name"><br><br>
+
+    <label>Phone Number:</label><br>
+    <input [(ngModel)]="user.phoneNumber" name="phoneNumber"><br><br>
+
+    <div style="text-align: center;">
+      <button type="submit">Register</button><br><br>
+      <p style="margin: 5px 0;">{{message}}</p>
+      <p>Already have an account?</p>
+      <button type="button" (click)="goToLogin()">Login</button>
+    </div>
+  </form>
+</div>

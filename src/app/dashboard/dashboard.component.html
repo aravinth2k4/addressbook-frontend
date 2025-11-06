@@ -1,0 +1,61 @@
+<div class="container">
+  <h2>Address Book</h2>
+  <button class="logout-btn" (click)="logout()">Logout</button>
+
+  <!-- Search bar -->
+  <input type="text" [(ngModel)]="searchTerm" placeholder="Search by name,phone,email or address" (keyup.enter)="searchContacts()" />
+  <button (click)="searchContacts()">Search</button>
+  <button (click)="loadContacts()">Clear</button>
+
+  <!-- Contact List -->
+  <table *ngIf="contacts.length > 0; else noResultsTemplate">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Address</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of contacts">
+        <td>{{ c.name }}</td>
+        <td>{{ c.phoneNo }}</td>
+        <td>{{ c.email }}</td>
+        <td>{{ c.address }}</td>
+        <td>
+          <button (click)="openEditModal(c)">Edit</button>
+          <button (click)="deleteContact(c.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <button (click)="openAdd()">Add New Contact</button>
+
+  <ng-template #noResultsTemplate>
+    <p *ngIf="searchPerformed">No Results Found</p>
+  </ng-template>
+  <div class="modal" *ngIf="showEditModal">
+    <div class="modal-content">
+      <span class="close" (click)="closeEditModal()">&times;</span>
+      <div class="form">
+        <h3>{{addContact ? 'Add Contact':'Edit Contact'}}</h3>
+        <label>Enter Your Name :</label><br>
+        <input type="text" [(ngModel)]="newContact.name" placeholder="Name" />
+        <label>Enter Your PhoneNo :</label><br>
+        <input type="text" [(ngModel)]="newContact.phoneNo" maxlength="10" placeholder="Phone" />
+        <label>Enter Your Email:</label><br>
+        <input type="text" [(ngModel)]="newContact.email" placeholder="Email" />
+        <label>Enter Your Address:</label><br>
+        <input type="text" [(ngModel)]="newContact.address" placeholder="Address" />
+        <div *ngIf="responseMessage && showEditModal" [ngClass]="{ 'alert-box': true, 'error': isError }"
+          style="margin-bottom: 10px;">
+          {{ responseMessage }}
+        </div>
+        <button (click)="addOrUpdateContact()">{{addContact ? 'Add':'Update'}}</button>
+        <button (click)="resetForm()" *ngIf="addContact">Clear</button>
+      </div>
+    </div>
+  </div>
+</div>
